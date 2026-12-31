@@ -6,7 +6,15 @@
 
 ## 快速开始
 
-适用于使用 `~/.codex` 的 macOS 和 Linux 环境。请先安装 Codex 和 Python 3.9+。脚本只用 Python 标准库。在仓库根目录运行：
+**准备好 Codex 和 [Python 3.9+](https://www.python.org/downloads/)**，使用默认配置目录 `~/.codex`。无需安装第三方 Python 库或填写额外的 API Key。
+
+1. 下载 ZIP，完整解压。不要在压缩包里直接运行。
+2. Mac 双击 `Install.command`，Windows 双击 `Install.cmd`，Linux 在解压目录执行 `sh Install.command`。
+3. 查看安装摘要，在 Codex 新会话发送下方示例。若同名配置有差异，安装器会保留原文件。
+
+启动脚本未经签名。若系统拦截，请先检查源码，确认可信后使用下面的命令行方式。Windows 可用 `py -3` 替代 `python3`。Windows 启动器尚未在实机验证。
+
+### 可选的命令行安装
 
 ```bash
 python3 manage.py install --dry-run
@@ -47,6 +55,8 @@ python3 skills/self-verification/scripts/check_files.py ./result.json
 文件初检只用于可信本地文件，检查存在性、非空、JSON 解析、ZIP 校验及常见 Office 文件的主要 XML。仍需单独检查业务数据和排版。
 
 ## 卸载与更新
+
+Mac 双击 `Uninstall.command`，Windows 双击 `Uninstall.cmd`，Linux 执行 `sh Uninstall.command`。也可用以下命令。
 
 ```bash
 python3 manage.py uninstall --dry-run

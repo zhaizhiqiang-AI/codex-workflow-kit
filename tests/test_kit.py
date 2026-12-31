@@ -17,7 +17,7 @@ class KitTests(unittest.TestCase):
 
     def call(self, *args, code=0):
         result = subprocess.run([sys.executable, *args], cwd=self.home,
-                                env=dict(os.environ, HOME=str(self.home), USERPROFILE=str(self.home)),
+                                env=dict(os.environ, CODEX_HOME="", HOME=str(self.home), USERPROFILE=str(self.home)),
                                 text=True, capture_output=True)
         self.assertEqual(result.returncode, code, result.stderr)
         return result.stdout

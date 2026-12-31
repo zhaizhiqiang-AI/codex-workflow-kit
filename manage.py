@@ -2,6 +2,8 @@
 import argparse
 import hashlib
 import json
+import os
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -27,17 +29,31 @@ def main():
     parser.add_argument("--skills-only", action="store_true")
     args = parser.parse_args()
     home = Path.home() / ".codex"
+    if os.environ.get("CODEX_HOME") and Path(os.environ["CODEX_HOME"]).expanduser().resolve() != home.resolve():
+        parser.error("检测到自定义 CODEX_HOME。请按 README 手动安装，默认目录未修改。")
+    groups = list(bundle(args.skills_only))
+    if len(groups) != 8 + int(not args.skills_only) or any(
+            not (ROOT / rel).is_file() for _, files in groups for rel in files):
+        parser.error("文件不完整，请先把整个压缩包解压到同一目录。")
+    print("目标目录", home)
+    if not home.exists() and args.action == "install":
+        print("未发现默认配置目录。请确认已安装 Codex，首次启动后再打开新会话。")
+    count = 0
     receipt = home / "codex-workflow-kit.json"
     if receipt.is_symlink() or (home / "skills").is_symlink():
         parser.error("检测到符号链接，请手动管理安装位置")
     state = json.loads(receipt.read_text(encoding="utf-8")) if receipt.exists() else {}
     before = state.copy()
-    for group, files in bundle(args.skills_only):
+    for group, files in groups:
         base = home / group
         if args.action == "install":
             if base.exists() or base.is_symlink():
-                print("跳过已有路径", base)
+                same = not base.is_symlink() and all(
+                    (home / rel).is_file() and digest((home / rel).read_bytes()) == digest((ROOT / rel).read_bytes())
+                    for rel in files)
+                print("已有相同版本" if same else "保留已有配置，未覆盖", base)
                 continue
+            count += 1
             print("安装", base)
             if args.dry_run:
                 continue
@@ -61,6 +77,7 @@ def main():
             if any(changed(rel) for rel in owned):
                 print("保留有修改的组件", base)
                 continue
+            count += 1
             print("卸载", base)
             if args.dry_run:
                 continue
@@ -81,5 +98,17 @@ def main():
             receipt.unlink()
 
 
+    if args.dry_run:
+        print(f"预览结束，预计处理 {count} 个组件，未写入。")
+    elif args.action == "install":
+        print(f"检查完成，新增 {count} 个组件。上方标为保留的配置仍按原版本运行。")
+        print("请在 Codex 新会话中试用：$task-planning 帮我安排一次周报制作，只给计划。")
+    else:
+        print(f"已处理 {count} 个登记组件。手动安装的文件及偏好库保持原样。")
+
+
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (OSError, ValueError) as exc:
+        sys.exit(f"操作未完成，请检查目录权限与安装清单。{exc}")

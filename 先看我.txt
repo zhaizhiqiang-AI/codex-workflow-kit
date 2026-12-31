@@ -1,0 +1,13 @@
+Codex Workflow Kit  |  首次使用
+
+准备好 Codex 和 Python 3.9 或更高版本。请先完整解压。
+Mac       双击 Install.command
+Windows   双击 Install.cmd
+Linux     在本目录执行 sh Install.command
+
+看完安装提示，打开新的 Codex 会话，粘贴下面这句试用：
+
+$task-planning 帮我规划一份销售周报，列出需要的数据和验收标准，先不修改文件。
+
+已存在的同名配置会保留。卸载请用对应的 Uninstall 文件。
+如系统拦截或有自定义配置，请查看 README.md。
