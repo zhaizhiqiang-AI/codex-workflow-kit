@@ -1,26 +1,18 @@
-# Codex Workflow Kit
+<p align="center"><img src="assets/cover.png" width="100%" alt="Codex Workflow Kit — Plan, Build, Verify"></p>
+
+<p align="center">简体中文 · <a href="README.en.md">English</a>　 /　 <a href="#快速开始">快速开始</a> · <a href="#技能与用法">技能目录</a></p>
+
+<p align="center">
+  <a href="https://github.com/zhaizhiqiang-AI/codex-workflow-kit/releases/download/v0.1.0/codex-workflow-kit-v0.1.0.zip"><img src="assets/download.svg" alt="Download ZIP v0.1.0" width="218"></a>
+</p>
 
 **让 Codex 按你的习惯做事，从拆解任务到验收交付。** 8 个中文技能，配有本地偏好管理和文件检查工具。适合经常用 Codex 做报表、写代码或整理交付文件的人。
-
-[**下载 v0.1.0 安装包**](https://github.com/zhaizhiqiang-AI/codex-workflow-kit/releases/download/v0.1.0/codex-workflow-kit-v0.1.0.zip) · [MIT 许可](LICENSE) · [快速安装](#快速开始) · [8 个技能](#技能与用法) · [版本记录](CHANGELOG.md) · [参与贡献](CONTRIBUTING.md)
-
-## 用一份月报试试
-
-在 Codex 中逐条发送下面的请求。前两条不需要准备数据，第三条换成你自己的文件。
-
-| 你说 | 可以检查的结果 |
-| --- | --- |
-| `$task-planning 给我一份月报计划，先别改文件` | 计划列出所需数据、统计口径和验收条件 |
-| `$long-term-memory 记住，以后月报先写结论，再列数据` | 新会话中问“查看我的月报偏好”，核实是否保存 |
-| `$self-verification 对照源表验收月报，列出证据和未检查项` | 区分文件能否打开、合计是否一致和仍需人工确认的部分 |
-
-技能由 Codex 按需调用。它们不会在关闭会话后继续运行，也不会自动获得外部服务权限。
 
 ## 快速开始
 
 **准备好 Codex 和 [Python 3.9+](https://www.python.org/downloads/)**，使用默认配置目录 `~/.codex`。无需安装第三方 Python 库或填写额外的 API Key。
 
-1. 下载 ZIP，完整解压。不要在压缩包里直接运行。
+1. [下载安装包](https://github.com/zhaizhiqiang-AI/codex-workflow-kit/releases/download/v0.1.0/codex-workflow-kit-v0.1.0.zip)，完整解压。不要在压缩包里直接运行。
 2. Mac 双击 `Install.command`，Windows 双击 `Install.cmd`，Linux 在解压目录执行 `sh Install.command`。
 3. 查看安装摘要，在 Codex 新会话发送下方示例。若同名配置有差异，安装器会保留原文件。
 
@@ -38,6 +30,24 @@ python3 manage.py install
 - 已有 `~/.codex/AGENTS.md` 或同名技能目录会整体跳过。已有全局配置时，可对照 [工作规范](AGENTS.md) 手动合并需要的规则。
 - 只想安装技能时运行 `python3 manage.py install --skills-only`。
 - 安装器固定使用 `~/.codex`，自定义配置目录请手动复制所需文件。脚本不会启动后台服务。
+
+## 用一份月报试试
+
+在 Codex 中逐条发送下面的请求。前两条不需要准备数据，第三条换成你自己的文件。
+
+| 你说 | 可以检查的结果 |
+| --- | --- |
+| `$task-planning 给我一份月报计划，先别改文件` | 计划列出所需数据、统计口径和验收条件 |
+| `$long-term-memory 记住，以后月报先写结论，再列数据` | 新会话中问“查看我的月报偏好”，核实是否保存 |
+| `$self-verification 对照源表验收月报，列出证据和未检查项` | 区分文件能否打开、合计是否一致和仍需人工确认的部分 |
+
+技能由 Codex 按需调用。它们不会在关闭会话后继续运行，也不会自动获得外部服务权限。
+
+### 跨会话记住幻灯片比例
+
+告诉 Codex “记住，以后幻灯片默认用 16:9”。新开会话问“我的幻灯片比例是多少？”，也可以随时要求忘记它。下图在 [记忆技能目录](skills/long-term-memory) 中复现本地脚本的实际输出。
+
+![保存、读取和删除幻灯片比例的终端演示](assets/memory.gif)
 
 ## 技能与用法
 
@@ -86,3 +96,5 @@ python3 -m unittest discover -s tests -v
 测试使用临时用户目录，覆盖安装与卸载、配置保护、偏好管理和文件检查。仓库附带 GitHub Actions 测试配置。
 
 独立整理的社区项目，未附带第三方系统提示词、会话日志、账号凭证或模型服务。
+
+[更新记录](CHANGELOG.md) · [参与贡献](CONTRIBUTING.md) · [品牌素材](assets/README.md) · [MIT 许可证](LICENSE)

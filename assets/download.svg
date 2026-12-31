@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="218" height="44" viewBox="0 0 218 44">
+<rect width="218" height="44" rx="10" fill="#ff682f"/>
+<path d="M24 12v14m-6-6 6 6 6-6m-14 9v3h16v-3" fill="none" stroke="#151211" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="28" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="bold" fill="#151211">Download ZIP</text>
+<text x="161" y="27" font-family="monospace" font-size="13" fill="#151211">v0.1.0</text>
+</svg>
