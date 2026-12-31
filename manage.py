@@ -13,13 +13,24 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+SKILLS = {
+    "artifact-delivery": (),
+    "autonomous-execution": (),
+    "error-recovery": (),
+    "long-term-memory": ("scripts/preferences.py",),
+    "self-verification": ("checks.md", "scripts/check_files.py"),
+    "task-planning": ("plan.md",),
+    "tool-selector": (),
+    "web-development": (),
+}
+
+
 def bundle(skills_only):
     if not skills_only:
         yield Path("AGENTS.md"), [Path("AGENTS.md")]
-    for skill in sorted((ROOT / "skills").glob("*/SKILL.md")):
-        files = sorted(p.relative_to(ROOT) for p in skill.parent.rglob("*")
-                       if p.is_file() and p.suffix in {".py", ".md"})
-        yield skill.parent.relative_to(ROOT), files
+    for name, extras in SKILLS.items():
+        folder = Path("skills") / name
+        yield folder, [folder / file for file in ("SKILL.md", *extras)]
 
 
 def main():
@@ -32,7 +43,7 @@ def main():
     if os.environ.get("CODEX_HOME") and Path(os.environ["CODEX_HOME"]).expanduser().resolve() != home.resolve():
         parser.error("检测到自定义 CODEX_HOME。请按 README 手动安装，默认目录未修改。")
     groups = list(bundle(args.skills_only))
-    if len(groups) != 8 + int(not args.skills_only) or any(
+    if args.action == "install" and any(
             not (ROOT / rel).is_file() for _, files in groups for rel in files):
         parser.error("文件不完整，请先把整个压缩包解压到同一目录。")
     print("目标目录", home)

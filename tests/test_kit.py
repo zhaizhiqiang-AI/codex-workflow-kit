@@ -1,4 +1,5 @@
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -64,6 +65,15 @@ class KitTests(unittest.TestCase):
         self.manage("uninstall")
         self.assertEqual(self.call(ROOT / pref.relative_to(self.dest), "list").strip(),
                          "web.style = 简洁")
+
+    def test_incomplete_package(self):
+        package = self.home / "package"
+        shutil.copytree(ROOT / "skills", package / "skills")
+        shutil.copy(ROOT / "manage.py", package)
+        shutil.copy(ROOT / "AGENTS.md", package)
+        (package / "skills/long-term-memory/scripts/preferences.py").unlink()
+        self.call(package / "manage.py", "install", code=2)
+        self.assertFalse(self.dest.exists())
 
     def test_verify(self):
         check = ROOT / "skills/self-verification/scripts/check_files.py"
