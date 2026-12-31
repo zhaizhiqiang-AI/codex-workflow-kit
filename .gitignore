@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+*.sqlite*
+*.db*
+*.zip
+*.log
+.codex/
+personal-workflow/
+raw_*
+prompts/
+manus_agent_analysis.html
